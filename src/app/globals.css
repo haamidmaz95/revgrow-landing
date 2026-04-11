@@ -1,25 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: #191c1e;
-  --color-brand-blue: #031635;
-  --color-brand-blue-dark: #1a2b4b;
-  --color-brand-blue-light: #d8e2ff;
-  --color-brand-charcoal: #191c1e;
-  --color-brand-purple: #4e5e81;
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
+  --color-body: #f5f5f5;
+  --color-dark: #2f2f2f;
+  --color-dark-light: #505050;
+  --color-light: #ffffff;
+  --color-primary: #fc2919;
+  --color-secondary: #8a40f9;
+  --color-tertiary: #ffa75b;
+  --color-quaternary: #ffd700;
+  --color-muted: #888888;
+  --color-border-subtle: #e5e5e5;
   --color-emerald-500: #10b981;
   --color-amber-400: #fbbf24;
-  --color-red-50: #fef2f2;
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-headline: "Manrope", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Georgia", serif;
 }
 
 @layer base {
@@ -27,10 +22,84 @@
     scroll-behavior: smooth;
   }
   body {
-    background: var(--color-background);
-    color: var(--color-foreground);
+    background: var(--color-body);
+    color: var(--color-dark);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+}
+
+/* Gradient blobs */
+.blob-purple {
+  background: radial-gradient(circle, rgba(138, 64, 249, 0.2) 0%, transparent 70%);
+}
+.blob-orange {
+  background: radial-gradient(circle, rgba(255, 167, 91, 0.2) 0%, transparent 70%);
+}
+.blob-yellow {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%);
+}
+
+/* Grid background pattern */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-process {
+  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0.8) 25%, #8791ff 100%);
+}
+
+/* Wavy underline for accent words */
+.accent-underline {
+  position: relative;
+  display: inline-block;
+}
+.accent-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: currentColor;
+  opacity: 0.5;
+  border-radius: 3px;
+  transform: scaleY(0.5);
+}
+
+/* FAQ accordion */
+.faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.faq-content.open {
+  grid-template-rows: 1fr;
+}
+.faq-inner {
+  overflow: hidden;
+}
+
+/* Swiper-like horizontal scroll */
+.scroll-track {
+  display: flex;
+  animation: scroll-x 30s linear infinite;
+}
+@keyframes scroll-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Feature card hover */
+.feature-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
